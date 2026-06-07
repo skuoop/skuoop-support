@@ -1,0 +1,282 @@
+:root {
+  color-scheme: light dark;
+  --blue: #0a84ff;
+  --blue-strong: #0066d6;
+  --text: #111827;
+  --muted: #5f6775;
+  --bg: #f5f7fb;
+  --surface: rgba(255, 255, 255, 0.82);
+  --border: rgba(17, 24, 39, 0.1);
+  --shadow: 0 18px 45px rgba(16, 24, 40, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --blue: #4da3ff;
+    --blue-strong: #78b9ff;
+    --text: #f4f7fb;
+    --muted: #abb4c3;
+    --bg: #090d14;
+    --surface: rgba(22, 27, 38, 0.84);
+    --border: rgba(255, 255, 255, 0.12);
+    --shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  line-height: 1.65;
+}
+
+a {
+  color: var(--blue-strong);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.page {
+  width: min(980px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 34px 0 56px;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #087bff, #034ce4);
+  color: white;
+  box-shadow: 0 12px 24px rgba(10, 132, 255, 0.28);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero {
+  padding: 42px;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(10, 132, 255, 0.14), transparent 42%), var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--blue-strong);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(36px, 8vw, 68px);
+}
+
+h2 {
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+p {
+  margin: 0;
+}
+
+.lead {
+  max-width: 680px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: white;
+  font-weight: 800;
+}
+
+.button.secondary {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+.section {
+  margin-top: 28px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.feature,
+.license-item,
+.faq-item {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.44);
+}
+
+@media (prefers-color-scheme: dark) {
+  .feature,
+  .license-item,
+  .faq-item {
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+.feature p,
+.faq-item p,
+.license-item p,
+.doc-meta,
+.plain-list,
+.note {
+  color: var(--muted);
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.plain-list li + li {
+  margin-top: 8px;
+}
+
+.doc-meta {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.section + .section {
+  margin-top: 18px;
+}
+
+.doc-section {
+  margin-top: 22px;
+}
+
+.doc-section ul {
+  margin: 10px 0 0;
+  padding-left: 22px;
+}
+
+.doc-section li + li {
+  margin-top: 7px;
+}
+
+.license-list {
+  display: grid;
+  gap: 12px;
+}
+
+.license-item {
+  display: grid;
+  gap: 5px;
+}
+
+.footer {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .page {
+    width: min(100% - 24px, 980px);
+    padding-top: 22px;
+  }
+
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 22px;
+  }
+
+  .nav {
+    justify-content: flex-start;
+  }
+
+  .hero,
+  .section {
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
